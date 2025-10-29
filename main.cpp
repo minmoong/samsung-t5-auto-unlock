@@ -51,6 +51,7 @@ int main() {
     UCHAR* hashedPasswordBuffer = NULL;
 
     printf("Opening SSD...\n");
+	// TODO: 더 정확한 방식(VID(Vender ID)와 PID(Product ID)를 이용한 방식)으로 바꾸기기
     hDevice = CreateFile(
         L"\\\\.\\PhysicalDrive1",
         GENERIC_READ | GENERIC_WRITE,
@@ -212,6 +213,7 @@ int main() {
     }
 
 
+	// TODO: 더 정확한 unlock sign 찾아내기
     if (sptdwb3.sptd.ScsiStatus == 0x0) {
         printf("Unlock succeed.");
     }
@@ -228,3 +230,4 @@ cleanup:
     
     return 0;
 }
+
